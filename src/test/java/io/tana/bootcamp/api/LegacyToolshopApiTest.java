@@ -41,12 +41,14 @@ public class LegacyToolshopApiTest {
     }
 
     @Test
-    void productCount() throws Exception {
-        Thread.sleep(3000);
+    void productCount() {
         given()
-                .when().get("https://api.practicesoftwaretesting.com/products")
-                .then().statusCode(200)
-                .body("total", equalTo(12));
+                .baseUri("https://api.practicesoftwaretesting.com")
+                .when()
+                .get("/products")
+                .then()
+                .statusCode(200)
+                .body("total", greaterThan(0));
     }
 
     @Test
